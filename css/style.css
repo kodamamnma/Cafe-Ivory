@@ -139,6 +139,7 @@ input {
 /* ===== トップ ===== */
 .draft {
   background: var(--base);
+  border-bottom: 1px solid var(--line);
   font-size: 13px;
   line-height: 1.5;
   padding: 8px max(5vw, 18px);
@@ -155,18 +156,26 @@ header {
   display: flex;
   align-items: center;
   gap: 32px;
-  padding: 24px max(4vw, 18px);
+  padding: 14px max(4vw, 18px);
+  background: #fff;
+  color: var(--ink);
   position: relative;
   z-index: 3;
 }
 .logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
   text-decoration: none;
   line-height: 1.35;
   margin-right: auto;
+  flex-shrink: 0;
 }
-.logo b {
+.logo img {
   display: block;
-  font-size: 20px;
+  width: auto;
+  height: clamp(42px, 4.8vw, 60px);
+  max-width: 100%;
 }
 .logo span {
   font-size: 13px;
@@ -179,6 +188,7 @@ header nav {
 header nav a {
   text-decoration: none;
   padding: 8px 0;
+  white-space: nowrap;
 }
 header nav a:hover {
   text-decoration: underline;
@@ -187,10 +197,12 @@ header nav a:hover {
 header .btn {
   min-height: 46px;
   padding: 4px 22px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .hero {
   text-align: center;
-  padding: clamp(36px, 6vh, 72px) 18px 0;
+  padding: clamp(48px, 7vh, 88px) 18px 0;
   position: relative;
   z-index: 2;
 }
@@ -247,13 +259,10 @@ h1 {
 @media (max-width: 860px) {
   header {
     gap: 12px;
-    padding-block: 16px;
+    padding-block: 12px;
   }
   header nav {
     display: none;
-  }
-  .logo b {
-    font-size: 17px;
   }
   header .btn {
     padding: 4px 16px;
@@ -839,6 +848,15 @@ footer .in {
   flex-wrap: wrap;
   gap: 20px 40px;
   align-items: end;
+}
+footer .logo {
+  gap: 8px;
+}
+footer .logo img {
+  height: clamp(44px, 4.6vw, 54px);
+}
+footer .logo span {
+  color: #ffffffcc;
 }
 footer nav {
   display: flex;
