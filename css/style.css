@@ -1,0 +1,851 @@
+/* ===== 共通 ===== */
+
+:root {
+  color-scheme: only light;
+  --base: #f7f3ec; /* ベース：ページの背景 */
+  --beige: #ede5d6; /* 薄いベージュ：区切りの背景 */
+  --deep: #2f1206; /* メイン：トップ、料金、フッター */
+  --brown: #6b4226; /* 茶色：パネル、数字 */
+  --gold: #c8933a; /* アクセント：ボタン、温度の線 */
+  --alert: #a0522d; /* 注意：「否」の表示 */
+  --ink: #2c1206; /* 本文の文字 */
+  --sub: #6a5040; /* 補足の文字 */
+  --line: #d9c9b2; /* 罫線 */
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  scroll-padding-top: 24px;
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: var(--base);
+  color: var(--ink);
+  font:
+    500 16px/1.85 "Zen Kaku Gothic New",
+    "Yu Gothic",
+    "Hiragino Kaku Gothic ProN",
+    sans-serif;
+  overflow-x: clip;
+  font-feature-settings: "palt";
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+ul,
+ol {
+  list-style: none;
+}
+h1,
+h2,
+h3,
+b,
+strong,
+dt {
+  font-weight: 700;
+}
+h2 {
+  font-size: clamp(26px, 3.7vw, 46px);
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+}
+h1,
+h2,
+h3 {
+  word-break: auto-phrase;
+  text-wrap: balance;
+}
+p,
+li,
+dd,
+label,
+small {
+  word-break: auto-phrase;
+  text-wrap: pretty;
+}
+a {
+  color: inherit;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 7px var(--deep);
+}
+.band {
+  padding: clamp(64px, 9vw, 136px) max(5vw, 18px);
+}
+.in {
+  max-width: 1200px;
+  margin: auto;
+}
+.num {
+  font-family: Barlow, "Zen Kaku Gothic New", sans-serif;
+  line-height: 1;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 8px 28px;
+  background: var(--gold);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+  border: 0;
+}
+.btn:hover {
+  background: #dfb060;
+}
+.btn.d {
+  background: var(--brown);
+  color: #fff;
+}
+.btn.d:hover {
+  background: var(--deep);
+}
+.nb {
+  display: inline-block;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ===== トップ ===== */
+.draft {
+  background: var(--base);
+  font-size: 13px;
+  line-height: 1.5;
+  padding: 8px max(5vw, 18px);
+  text-align: center;
+}
+.top {
+  background: var(--deep);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 24px max(4vw, 18px);
+  position: relative;
+  z-index: 3;
+}
+.logo {
+  text-decoration: none;
+  line-height: 1.35;
+  margin-right: auto;
+}
+.logo b {
+  display: block;
+  font-size: 20px;
+}
+.logo span {
+  font-size: 13px;
+}
+header nav {
+  display: flex;
+  gap: 28px;
+  font-size: 15px;
+}
+header nav a {
+  text-decoration: none;
+  padding: 8px 0;
+}
+header nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+header .btn {
+  min-height: 46px;
+  padding: 4px 22px;
+}
+.hero {
+  text-align: center;
+  padding: clamp(36px, 6vh, 72px) 18px 0;
+  position: relative;
+  z-index: 2;
+}
+h1 {
+  font-size: clamp(25px, 7.6vw, 78px);
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+}
+.hero p {
+  margin: 22px auto 0;
+  max-width: 36em;
+  font-size: clamp(15px, 1.5vw, 18px);
+}
+.disc {
+  position: relative;
+  height: clamp(250px, 41vw, 560px);
+  margin-top: clamp(30px, 4vw, 56px);
+}
+.disc::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -18%;
+  width: min(150vw, 1900px);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #f3d59f 58%, #c8933a 72%, #7a4216 86%, #2f120600 100%);
+}
+.disc svg {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: max(112vw, 600px);
+  max-width: 1500px;
+  transform: translateX(-50%);
+}
+.disc path.t {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: draw 3.2s cubic-bezier(0.5, 0.1, 0.3, 1) 0.3s backwards;
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+.cap {
+  color: var(--sub);
+  font-size: 13px;
+  padding: 8px max(5vw, 18px);
+  text-align: right;
+}
+@media (max-width: 860px) {
+  header {
+    gap: 12px;
+    padding-block: 16px;
+  }
+  header nav {
+    display: none;
+  }
+  .logo b {
+    font-size: 17px;
+  }
+  header .btn {
+    padding: 4px 16px;
+    font-size: 15px;
+  }
+}
+
+/* ===== 課題と実績 ===== */
+.say {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+.say p + p {
+  margin-top: 1.2em;
+}
+.say div {
+  font-size: 17px;
+}
+.rec {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(40px, 6vw, 96px);
+  margin-top: clamp(56px, 8vw, 112px);
+}
+.rec h3 {
+  font-size: 17px;
+}
+.rec .num {
+  font-size: clamp(88px, 13vw, 176px);
+  letter-spacing: -0.03em;
+  margin: 14px 0 22px;
+  color: var(--brown);
+  white-space: nowrap;
+}
+.rec small {
+  font:
+    700 0.2em "Zen Kaku Gothic New",
+    sans-serif;
+  letter-spacing: 0;
+  margin-left: 0.25em;
+  color: var(--ink);
+}
+.bar {
+  display: flex;
+  color: #fff;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.bar span {
+  padding: 14px 16px;
+  background: var(--brown);
+}
+.bar span + span {
+  background: var(--deep);
+}
+.dots {
+  display: grid;
+  grid-template-columns: repeat(14, 1fr);
+  gap: 5px;
+}
+.dots i {
+  height: 50px;
+  background: #dfd0b9;
+}
+.dots i:nth-child(-n + 2) {
+  background: var(--gold);
+}
+.rec p {
+  margin-top: 14px;
+  font-size: 15px;
+  color: var(--sub);
+}
+@media (max-width: 800px) {
+  .say,
+  .rec {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ===== 支援内容 ===== */
+#service {
+  background: var(--base);
+  padding-top: 0;
+}
+.sh {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px 60px;
+  flex-wrap: wrap;
+  margin-bottom: clamp(32px, 4vw, 56px);
+}
+.sh p {
+  max-width: 30em;
+}
+.pan {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.pan article {
+  color: #fff;
+  padding: clamp(26px, 4vw, 56px);
+  display: grid;
+  gap: 36px;
+  align-content: space-between;
+}
+.pan h3 {
+  font-size: clamp(24px, 2.9vw, 36px);
+  line-height: 1.35;
+  margin-bottom: 14px;
+}
+.pan li {
+  padding: 9px 0;
+  border-bottom: 1px solid #ffffff55;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.pan ul {
+  margin-top: 20px;
+}
+.p1 {
+  grid-column: 1/-1;
+  background: var(--brown);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center !important;
+}
+.p2 {
+  background: var(--deep);
+}
+.pan .p3 {
+  background: var(--gold);
+  color: var(--ink);
+}
+.paper {
+  background: #fff;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.6;
+  box-shadow: 14px 14px 0 #00000026;
+}
+.lab {
+  padding: 20px;
+  max-width: 430px;
+  width: 100%;
+  justify-self: center;
+  transform: rotate(-2deg);
+}
+.lab dl {
+  border: 1.5px solid var(--ink);
+}
+.lab dl div {
+  display: grid;
+  grid-template-columns: 6.2em minmax(0, 1fr);
+  border-bottom: 1px solid var(--ink);
+}
+.lab dl div:last-child {
+  border: 0;
+}
+.lab dt,
+.lab dd {
+  padding: 5px 8px;
+}
+.lab dt {
+  border-right: 1px solid var(--ink);
+}
+.lab p {
+  font-size: 13px;
+  margin-top: 10px;
+  color: var(--sub);
+}
+.log {
+  padding: 16px;
+}
+.log table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.log td,
+.log th {
+  border: 1px solid var(--line);
+  padding: 6px 8px;
+  text-align: left;
+}
+.log .r {
+  color: var(--alert);
+  font-weight: 700;
+}
+.step {
+  display: flex;
+  flex-direction: column;
+}
+.step li {
+  background: #fff;
+  color: var(--ink);
+  border: 0;
+  margin-top: 6px;
+  padding: 9px 16px;
+  font-weight: 700;
+}
+.step li:nth-child(2) {
+  margin-left: 7%;
+}
+.step li:nth-child(3) {
+  margin-left: 14%;
+}
+.step li:nth-child(4) {
+  margin-left: 21%;
+}
+.step li:nth-child(5) {
+  margin-left: 28%;
+}
+@media (max-width: 800px) {
+  .pan,
+  .p1 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ===== HACCPの確認 ===== */
+#check {
+  background: var(--beige);
+}
+.q {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 72px);
+  margin-top: 40px;
+}
+fieldset {
+  border: 0;
+  margin: 0 0 28px;
+  padding: 0;
+}
+legend {
+  font-weight: 700;
+  font-size: 18px;
+  padding: 0 0 12px;
+}
+.q label {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: #fff;
+  padding: 11px 16px;
+  margin-bottom: 6px;
+  line-height: 1.55;
+  min-height: 50px;
+  cursor: pointer;
+}
+.q label:has(input:checked) {
+  background: var(--brown);
+  color: #fff;
+}
+.q input {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  accent-color: var(--deep);
+}
+.ans {
+  background: var(--deep);
+  color: #fff;
+  padding: clamp(24px, 3.5vw, 44px);
+  align-self: start;
+}
+.ans h3 {
+  font-size: clamp(23px, 2.6vw, 32px);
+  line-height: 1.45;
+  margin: 4px 0 14px;
+}
+.ans li {
+  padding: 8px 0 8px 1.2em;
+  border-top: 1px solid #ffffff44;
+  text-indent: -1.2em;
+  font-size: 15px;
+  line-height: 1.65;
+}
+.ans ol {
+  margin: 18px 0 0;
+}
+.ans .x {
+  margin-top: 16px;
+  font-size: 15px;
+}
+.src {
+  font-size: 13px;
+  margin-top: 28px;
+  line-height: 1.7;
+}
+@media (max-width: 800px) {
+  .q {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ===== 今日の衛生管理 ===== */
+.day {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: clamp(28px, 5vw, 80px);
+}
+.day aside p {
+  margin-top: 16px;
+}
+.it {
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 20px;
+  align-items: center;
+}
+.it:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.it b {
+  font-size: 17px;
+}
+.it small {
+  display: block;
+  font-size: 14px;
+  color: var(--sub);
+  line-height: 1.6;
+}
+.yn {
+  display: flex;
+  gap: 6px;
+}
+.yn button {
+  width: 52px;
+  height: 48px;
+  border: 1px solid var(--line);
+  background: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+.yn button[aria-pressed="true"] {
+  background: var(--brown);
+  border-color: var(--brown);
+  color: #fff;
+}
+.yn button:last-child[aria-pressed="true"] {
+  background: var(--alert);
+  border-color: var(--alert);
+}
+.tp {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.tp label {
+  font-size: 14px;
+}
+.tp input {
+  width: 70px;
+  height: 48px;
+  border: 1px solid var(--line);
+  text-align: center;
+  margin: 0 4px;
+  font-size: 17px;
+  background: #fff;
+}
+.tp .bad {
+  border: 2px solid var(--alert);
+  color: var(--alert);
+}
+.do {
+  grid-column: 1/-1;
+  background: var(--beige);
+  color: #6e3214;
+  padding: 10px 14px;
+  font-size: 15px;
+  line-height: 1.7;
+}
+#sum {
+  font-size: 20px;
+  font-weight: 700;
+  margin-top: 26px;
+  line-height: 1.5;
+}
+.day .btn {
+  margin-top: 16px;
+  cursor: pointer;
+}
+@media (max-width: 800px) {
+  .day {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .it:has(.tp) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ===== 料金 ===== */
+#price {
+  background: var(--deep);
+  color: #fff;
+}
+.pr {
+  margin-top: 44px;
+}
+.pr > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) 300px;
+  gap: 8px 40px;
+  align-items: center;
+  border-top: 1px solid #ffffff55;
+  padding: 26px 0;
+}
+.pr > div:last-child {
+  border-bottom: 1px solid #ffffff55;
+}
+.pr h3 {
+  font-size: 22px;
+}
+.pr p {
+  font-size: 15px;
+}
+.pr .num {
+  color: #e0ae5c;
+  font-size: clamp(38px, 5vw, 64px);
+  white-space: nowrap;
+  text-align: right;
+}
+.pr small {
+  color: #fff;
+  font:
+    700 15px "Zen Kaku Gothic New",
+    sans-serif;
+  margin-left: 6px;
+}
+.no {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 48px;
+  margin-top: 32px;
+  font-size: 15px;
+}
+@media (max-width: 800px) {
+  .pr > div,
+  .no {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pr .num {
+    text-align: left;
+  }
+}
+
+/* ===== 有川について ===== */
+.ab {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.3fr);
+  gap: clamp(32px, 6vw, 96px);
+}
+.ph {
+  background: var(--beige);
+  aspect-ratio: 4/5;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  padding: 24px;
+  font-size: 15px;
+}
+.ab h2 span {
+  display: block;
+  font-size: 17px;
+  margin-top: 10px;
+}
+.ab p {
+  margin-top: 20px;
+}
+.yr {
+  margin-top: 36px;
+}
+.yr div {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+  line-height: 1.7;
+}
+.yr dt {
+  font-family: Barlow, "Zen Kaku Gothic New";
+  font-size: 19px;
+  color: var(--brown);
+}
+.ql {
+  margin-top: 28px;
+  font-size: 15px;
+}
+@media (max-width: 800px) {
+  .ab {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ph {
+    aspect-ratio: 4/3;
+  }
+}
+
+/* ===== 記事・相談・フッター ===== */
+#read {
+  padding-top: 0;
+}
+.nw {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr);
+  gap: 32px;
+}
+.nw li a {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 4px 20px;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+  text-decoration: none;
+  line-height: 1.7;
+}
+.nw li:last-child a {
+  border-bottom: 1px solid var(--line);
+}
+.nw li a:hover b {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.nw .num {
+  line-height: 1.7;
+  color: var(--sub);
+}
+@media (max-width: 800px) {
+  .nw,
+  .nw li a {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+#contact {
+  background: var(--brown);
+  color: #fff;
+}
+#contact .in {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 40px 80px;
+  align-items: end;
+}
+#contact p {
+  margin-top: 20px;
+  max-width: 34em;
+}
+.go {
+  display: grid;
+  gap: 12px;
+}
+.go .btn {
+  min-height: 64px;
+  font-size: 17px;
+}
+.go .o {
+  background: none;
+  color: #fff;
+  border: 1.5px solid #fff;
+}
+.go .o:hover {
+  background: var(--deep);
+}
+@media (max-width: 800px) {
+  #contact .in {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+footer {
+  background: var(--deep);
+  color: #fff;
+  padding: 48px max(5vw, 18px);
+  font-size: 14px;
+}
+footer .in {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 40px;
+  align-items: end;
+}
+footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+}
+footer nav a {
+  padding: 10px 0;
+  text-decoration: none;
+}
